@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <title>To-Do List</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="homepage-container">
+        <div class="homepage-homepage">
+            <div class="homepage-tasksection" id="taskSection">
+                <div class="homepage-todaytext">
+                    <span class="homepage-text10">Today</span>
+                </div>
+
+                <!-- DESIGN section -->
+                <section class="homepage-designtask">
+                    <div class="homepage-designtasksection">
+                        <div class="homepage-designtext">
+                            <span class="homepage-text11">DESIGN</span>
+                        </div>
+                        <!-- Empty container for tasks -->
+                        <div class="task-list" data-section="design"></div>
+                    </div>
+                </section>
+
+                <!-- PERSONAL section -->
+                <section class="homepage-personaltask">
+                    <div class="homepage-personaltasksection">
+                        <div class="homepage-personaltext">
+                            <span class="homepage-text15">Personal</span>
+                        </div>
+                        <div class="task-list" data-section="personal"></div>
+                    </div>
+                </section>
+
+                <!-- HOUSE section -->
+                <section class="homepage-hometask">
+                    <div class="homepage-hometasksection">
+                        <div class="homepage-hometext">
+                            <span class="homepage-text18">House</span>
+                        </div>
+                        <div class="task-list" data-section="house"></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="homepage-writetasksection" id="writetaskSection" role="group" aria-label="Add a task">
+                <div class="homepage-writetaskinput">
+                    <input id="taskInput" type="text" placeholder="write a task" aria-label="Write a task" />
+                </div>
+                <button class="homepage-btnaddtask" id="addBtn" type="button">
+                    Add
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK CARD TEMPLATE (hidden) -->
+    <template id="task-template">
+        <div class="task-card" draggable="true">
+            <div class="task-row">
+                <input type="checkbox" class="homepage-checkbox" />
+                <span class="task-text"></span>
+                <!-- DELETE button -->
+                <button class="task-delete-btn" aria-label="Delete task">&times;</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- SECTION SELECTION MODAL -->
+    <div class="modal-backdrop" id="sectionModal" hidden>
+        <div class="modal">
+            <h3 class="modal-title">Виберіть секцію</h3>
+            <div class="modal-actions">
+                <button data-section="design" class="modal-btn">Design</button>
+                <button data-section="personal" class="modal-btn">Personal</button>
+                <button data-section="house" class="modal-btn">House</button>
+            </div>
+            <button class="modal-cancel" id="modalCancel">Скасувати</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

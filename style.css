@@ -1,0 +1,317 @@
+/* ====== CSS VARIABLES ====== */
+:root {
+    --bg: #F9F5F4;
+    --card-bg: #F3EFEE;
+    --text: #121212;
+    --text-strong: #222;
+    --label: #D0A28B;
+    --muted: #9F9F9F;
+    --btn-bg: #393433;
+    --btn-text: #F9F5F4;
+    --radius: 12px;
+    --radius-sm: 6px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-32: 32px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+
+body {
+    margin: 0;
+    line-height: 1.5;
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-strong);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ====== LAYOUT ====== */
+.homepage-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    overflow: auto;
+    align-items: center;
+    flex-direction: column;
+    background-color: var(--bg);
+}
+
+.homepage-homepage {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    position: relative;
+    align-items: flex-start;
+    flex-shrink: 0;
+    overflow-x: hidden;
+    background: transparent;
+}
+
+/* Main content column for tasks */
+.homepage-tasksection {
+    gap: var(--space-32);
+    position: relative;
+    margin: 56px auto 0;
+    width: 386px;
+    max-width: 90%;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    padding-bottom: 120px; 
+}
+
+/* "Today" heading style */
+.homepage-todaytext { display: flex; padding: 0 16px; align-items: center; justify-content: center; }
+.homepage-text10 { color: #000; font-size: 36px; font-weight: 700; }
+
+/* Spacing for sections */
+.homepage-designtask,
+.homepage-personaltask,
+.homepage-hometask {
+    gap: var(--space-16);
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+
+/* Section heading styles */
+.homepage-designtext,
+.homepage-personaltext,
+.homepage-hometext {
+    display: flex;
+    padding: 0 16px;
+
+}
+
+.homepage-text11,
+.homepage-text15,
+.homepage-text18 {
+    color: var(--label);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.homepage-designtasksection,
+.homepage-personaltasksection,
+.homepage-hometasksection {
+    gap: var(--space-16);
+    display: flex;
+    align-self: stretch;
+    flex-direction: column;
+}
+
+/* Containers for tasks, ready for drag-and-drop */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    min-height: 8px; 
+}
+.task-list.drag-over {
+    outline: 2px dashed rgba(159,159,159,.7);
+    outline-offset: 6px;
+    border-radius: var(--radius);
+}
+
+/* Task card styles */
+.task-card {
+    display: flex;
+    padding: 16px;
+    align-items: center;
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    cursor: move;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+.task-card.dragging {
+    opacity: .6;
+}
+
+/* Style for a completed task */
+.task-card.completed {
+    background-color: rgba(0, 0, 0, 0.05); 
+    border-color: #999; 
+}
+
+.task-row {
+    display: flex;
+    gap: var(--space-16);
+    align-items: center;
+    width: 100%;
+}
+
+/* Task text styles */
+.task-text {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    flex: 1;
+    word-break: break-word;
+}
+
+/* Style for completed task text */
+.task-text.completed {
+    text-decoration: none; 
+    color: var(--muted); 
+}
+
+/* Delete button style */
+.task-delete-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    margin-left: auto; 
+    transition: color 0.2s ease;
+}
+.task-delete-btn:hover {
+    color: var(--label);
+}
+
+/* Checkbox styles */
+.homepage-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 24px; height: 24px;
+    border: 2px solid #9F9F9F;
+    border-radius: 5px;
+    background-color: #fff;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+.homepage-checkbox:checked {
+    background-color: #3c3b3b;
+    border: 2px solid #292a29;
+}
+.homepage-checkbox:checked::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 6px; height: 12px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* FIXED INPUT + ADD BUTTON */
+.homepage-writetasksection {
+    gap: var(--space-12);
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 16px;
+    width: 386px;
+    max-width: 90%;
+    display: flex;
+    align-items: center;
+    z-index: 30;
+    border-radius: var(--radius); 
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+/* STYLE FOR THE BORDER THAT APPEARS ON OVERLAP */
+.homepage-writetasksection.overlay-active {
+    border: 2px solid var(--label);
+}
+
+.homepage-writetaskinput {
+    gap: 40px;
+    width: 100%;
+    display: flex;
+    padding: 14px 21px;
+    overflow: hidden;
+    align-items: center;
+    border-radius: var(--radius);
+    background: var(--card-bg);
+}
+.homepage-writetaskinput input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 18px;
+    font-weight: 500;
+    color: #222;
+}
+.homepage-writetaskinput input::placeholder { text-transform: lowercase; color: #555; }
+
+.homepage-btnaddtask {
+    height: 49px;
+    display: flex;
+    padding: 14px 21px;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center; 
+    border-radius: var(--radius);
+    background: var(--btn-bg);
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    color: var(--btn-text); 
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* MODAL WINDOW */
+.modal-backdrop[hidden] { display: none; }
+.modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.3);
+    display: grid;
+    place-items: center;
+    z-index: 40;
+}
+.modal {
+    width: 90%;
+    max-width: 360px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+.modal-title {
+    margin: 4px 0 12px;
+    font-size: 18px; font-weight: 600; color: #222;
+    text-align: center;
+}
+.modal-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.modal-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--card-bg);
+    font-weight: 600;
+    cursor: pointer;
+}
+.modal-btn:hover { filter: brightness(0.97); }
+.modal-cancel {
+    width: 100%;
+    border: none; border-radius: 12px;
+    padding: 12px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-weight: 600;
+    cursor: pointer;
+}
